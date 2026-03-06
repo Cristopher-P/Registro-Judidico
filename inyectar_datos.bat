@@ -1,0 +1,6 @@
+@echo off
+echo Inyectando datos falsos en la base de datos...
+"C:\Program Files\nodejs\node.exe" generar_datos_falsos.js
+echo.
+echo Presiona cualquier tecla para salir...
+pause >nul

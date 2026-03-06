@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Registro Penal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="app-container">
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-left">
+                    <div class="brand-top">
+                        <i class="ph ph-shield-check brand-icon"></i>
+                        <div>
+                            <h1 class="page-title">Sistema de Registro Penal</h1>
+                            <p class="page-subtitle">Búsqueda rápida y gestión de ingresos</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="search-container">
+                        <i class="ph ph-magnifying-glass search-icon"></i>
+                        <input type="text" id="global-search" placeholder="Buscar por Nombre o CURP..."
+                            autocomplete="off">
+                    </div>
+                    <button class="btn btn-primary" id="nav-new-record">
+                        <i class="ph ph-plus-circle"></i> Nuevo Ingreso
+                    </button>
+                </div>
+            </header>
+            <section class="dashboard-area" id="dashboard-view">
+                <div class="records-header">
+                    <h3>Ingresos Recientes</h3>
+                    <div class="records-stats">
+                        <span id="total-results">Cargando...</span>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="inmates-table">
+                        <thead>
+                            <tr>
+                                <th>Foto</th>
+                                <th>Nombre</th>
+                                <th>CURP</th>
+                                <th>Ingreso</th>
+                                <th>Motivo / Descripción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inmates-table-body">
+                        </tbody>
+                    </table>
+                </div>
+                <div class="empty-state hidden" id="empty-state">
+                    <i class="ph ph-folder-open"></i>
+                    <h3>No se encontraron registros</h3>
+                    <p>Intenta con otros términos de búsqueda o registra un nuevo ingreso.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+    <div class="modal-overlay hidden" id="register-modal">
+        <div class="modal-content">
+            <button class="close-modal" id="close-modal-btn">
+                <i class="ph ph-x"></i>
+            </button>
+            <div class="modal-header">
+                <h2>Registrar Nuevo Ingreso</h2>
+                <p>Captura los datos y la fotografía del reo.</p>
+            </div>
+            <form id="register-form" enctype="multipart/form-data">
+                <div class="form-grid">
+                    <div class="photo-upload-section">
+                        <div class="photo-preview-container" id="photo-preview-box">
+                            <i class="ph ph-camera"></i>
+                            <span>Haz clic para subir foto</span>
+                            <img id="image-preview" src="" alt="Vista previa" class="hidden">
+                        </div>
+                        <input type="file" id="foto" name="foto" accept="image/*" class="hidden">
+                    </div>
+                    <div class="data-fields-section">
+                        <div class="form-group">
+                            <label for="nombre">Nombre(s) <span class="required">*</span></label>
+                            <input type="text" id="nombre" name="nombre" placeholder="Ej. Juan Carlos" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="apellido">Apellidos <span class="required">*</span></label>
+                            <input type="text" id="apellido" name="apellido" placeholder="Ej. Pérez García" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="curp">CURP <span class="required">*</span></label>
+                            <input type="text" id="curp" name="curp" placeholder="Ingrese 18 caracteres" maxlength="18"
+                                style="text-transform: uppercase" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="motivo">Motivo de Ingreso / Notas</label>
+                            <textarea id="motivo" name="motivo" rows="3"
+                                placeholder="Descripción breve del motivo de detención o ingreso..."></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div id="form-message" class="form-message hidden"></div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="cancel-register-btn">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" id="submit-btn">
+                        <i class="ph ph-floppy-disk"></i> Guardar Registro
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="modal-overlay hidden" id="detail-modal">
+        <div class="modal-content detail-modal-content">
+            <button class="close-modal" id="close-detail-modal-btn">
+                <i class="ph ph-x"></i>
+            </button>
+            <div class="detail-split-view">
+                <div class="detail-photo-side">
+                    <div id="detail-photo-container" class="detail-photo-container">
+                        <img id="detail-photo" src="" alt="Foto de registro" class="hidden">
+                        <i id="detail-no-photo-icon" class="ph ph-user hidden"></i>
+                    </div>
+                </div>
+                <div class="detail-info-side">
+                    <h2 id="detail-nombre">Nombre del Reo</h2>
+                    <div class="detail-badge" id="detail-curp">CURP12345678901234</div>
+                    <div class="detail-grid">
+                        <div class="detail-item full-width">
+                            <span class="detail-label"><i class="ph ph-clock-counter-clockwise"></i> Historial de
+                                Ingresos</span>
+                            <div id="historial-container" class="historial-container"
+                                style="margin-top: 1rem; max-height: 300px; overflow-y: auto; padding-right: 0.5rem;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
